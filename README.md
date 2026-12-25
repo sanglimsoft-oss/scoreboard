@@ -2,7 +2,20 @@
 
 Open-source app by SanglimSoft for iOS and Android. 한국어 이름: 게임 점수판
 
-**Status:** in development. The app screens are not finished yet.
+Keep score for board games, card games and dice games. No ads, no account, no network: everything stays on your device.
+
+## Features
+
+- Any number of players, round by round, negative scores included
+- +1, +5, +10 and −1 buttons and a number pad; every input is saved at once
+- Running totals and ranking, high score wins or low score wins
+- Target score alert
+- Add, rename or remove players during a game; undo; delete a round
+- Game history, continue later, new game with the same players
+- Share the result as an image or text
+- Dice roller, first-player draw and random teams
+- Keeps the screen on while scoring (can be turned off)
+- English and Korean, light and dark
 
 - `lib/` — the Flutter app
 - `packages/scoreboard_core/` — the logic, in pure Dart

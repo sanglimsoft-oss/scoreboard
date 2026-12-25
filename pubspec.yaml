@@ -16,6 +16,9 @@ dependencies:
   url_launcher: ^6.3.0
   scoreboard_core:
     path: packages/scoreboard_core
+  share_plus: ^13.3.1
+  wakelock_plus: ^1.8.2
+  path_provider: ^2.1.7
 
 dev_dependencies:
   flutter_test:

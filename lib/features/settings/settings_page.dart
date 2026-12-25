@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/app_info.dart';
+import '../../data/games_controller.dart';
 
-class SettingsPage extends StatelessWidget {
+class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final korean = Localizations.localeOf(context).languageCode == 'ko';
     String t(String en, String ko) => korean ? ko : en;
     final name = t(AppInfo.nameEn, AppInfo.nameKo);
@@ -15,6 +17,13 @@ class SettingsPage extends StatelessWidget {
       appBar: AppBar(title: Text(t('Settings', '설정'))),
       body: ListView(
         children: [
+          SwitchListTile(
+            title: Text(t('Keep screen on', '화면 꺼짐 방지')),
+            subtitle: Text(t('While the score table is open', '점수판이 열려 있는 동안')),
+            value: ref.watch(gamesProvider.select((d) => d.keepAwake)),
+            onChanged: ref.read(gamesProvider.notifier).setKeepAwake,
+          ),
+          const Divider(),
           ListTile(
             title: Text(t('Source code', '소스 코드')),
             subtitle: const Text(AppInfo.sourceUrl),
