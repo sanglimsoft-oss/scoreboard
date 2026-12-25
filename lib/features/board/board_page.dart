@@ -294,9 +294,16 @@ class _BoardPageState extends ConsumerState<BoardPage> {
       title: nextLabel,
       caption: target == null ? rule : '${context.tr('Target', '목표')} $target',
       onTap: _next,
-      trailing: TextButton(
-        onPressed: game.openRound == null ? null : _endRound,
-        child: Text(context.tr('End round', '라운드 끝')),
+      // The dock is narrow in landscape, so large text shrinks to fit.
+      trailing: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 160),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: TextButton(
+            onPressed: game.openRound == null ? null : _endRound,
+            child: Text(context.tr('End round', '라운드 끝')),
+          ),
+        ),
       ),
     );
 
