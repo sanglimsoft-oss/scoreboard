@@ -11,27 +11,16 @@ void main() {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final data = AppData(
+    final finished = AppData(
       records: [
         GameRecord(
           id: 'g1',
           name: '',
           createdAt: DateTime(2026),
           endedAt: DateTime(2026),
-          game: Game.withPlayers(['Ann', 'Bo']).addPoints('p1', 10),
-        ),
-      ],
-    );
-    // A round stays open until everyone has a score.
-    final record = data.records.single;
-    final finished = data.copyWith(
-      records: [
-        GameRecord(
-          id: record.id,
-          name: record.name,
-          createdAt: record.createdAt,
-          endedAt: record.endedAt,
-          game: record.game.addPoints('p2', 4),
+          game: Game.withPlayers(['Ann', 'Bo'])
+              .addPoints('p1', 10)
+              .addPoints('p2', 4),
         ),
       ],
     );
