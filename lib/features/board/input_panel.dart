@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sanglimsoft_design/sanglimsoft_design.dart';
 import 'package:scoreboard_core/scoreboard_core.dart';
 
 import '../../core/tr.dart';
@@ -14,8 +15,6 @@ class InputPanel extends StatelessWidget {
     required this.onSign,
     required this.onBackspace,
     required this.onClear,
-    required this.onNext,
-    required this.onEndRound,
   });
 
   final String title;
@@ -25,53 +24,43 @@ class InputPanel extends StatelessWidget {
   final VoidCallback onSign;
   final VoidCallback onBackspace;
   final VoidCallback onClear;
-  final VoidCallback onNext;
-
-  /// Null while there is no open round.
-  final VoidCallback? onEndRound;
 
   Widget _key(
+    BuildContext context,
     String label,
-    VoidCallback? onPressed, {
-    int flex = 1,
-    bool accent = false,
-    bool tonal = false,
+    VoidCallback onPressed, {
+    bool quick = false,
     String? semantics,
   }) {
+    final theme = Theme.of(context);
     final child = FittedBox(
       fit: BoxFit.scaleDown,
-      child: Text(
-        label,
-        maxLines: 1,
-        semanticsLabel: semantics,
-        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-      ),
+      child: Text(label, maxLines: 1, semanticsLabel: semantics),
     );
     final style = ButtonStyle(
       padding: const WidgetStatePropertyAll(
-        EdgeInsets.symmetric(horizontal: 4),
+        EdgeInsets.symmetric(horizontal: SlGap.xs),
       ),
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-      ),
+      minimumSize: const WidgetStatePropertyAll(Size.zero),
+      textStyle: WidgetStatePropertyAll(theme.textTheme.titleMedium),
     );
     return Expanded(
-      flex: flex,
       child: Padding(
         padding: const EdgeInsets.all(2),
         child: SizedBox(
           height: 44,
-          child: accent
-              ? FilledButton(onPressed: onPressed, style: style, child: child)
-              : tonal
-              ? FilledButton.tonal(
+          child: quick
+              ? OutlinedButton(onPressed: onPressed, style: style, child: child)
+              : FilledButton(
                   onPressed: onPressed,
-                  style: style,
-                  child: child,
-                )
-              : OutlinedButton(
-                  onPressed: onPressed,
-                  style: style,
+                  style: style.copyWith(
+                    backgroundColor: WidgetStatePropertyAll(
+                      theme.colorScheme.surfaceContainer,
+                    ),
+                    foregroundColor: WidgetStatePropertyAll(
+                      theme.colorScheme.onSurface,
+                    ),
+                  ),
                   child: child,
                 ),
         ),
@@ -82,7 +71,7 @@ class InputPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    Widget digit(int d) => _key('$d', () => onDigit(d));
+    Widget digit(int d) => _key(context, '$d', () => onDigit(d));
     return Padding(
       padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
       child: Column(
@@ -100,10 +89,17 @@ class InputPanel extends StatelessWidget {
                     style: theme.textTheme.titleSmall,
                   ),
                 ),
+                TextButton(
+                  onPressed: onClear,
+                  child: Text(context.tr('Clear', '비우기')),
+                ),
+                const SizedBox(width: SlGap.s),
                 Text(
                   value,
                   key: const Key('padValue'),
-                  style: theme.textTheme.titleLarge,
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w200,
+                  ),
                 ),
               ],
             ),
@@ -111,8 +107,8 @@ class InputPanel extends StatelessWidget {
           Row(
             children: [
               for (final step in quickSteps)
-                _key('+$step', () => onQuick(step), tonal: true),
-              _key('−1', () => onQuick(-1), tonal: true),
+                _key(context, '+$step', () => onQuick(step), quick: true),
+              _key(context, '−1', () => onQuick(-1), quick: true),
             ],
           ),
           Row(
@@ -120,7 +116,12 @@ class InputPanel extends StatelessWidget {
               digit(7),
               digit(8),
               digit(9),
-              _key('⌫', onBackspace, semantics: context.tr('Delete', '지우기')),
+              _key(
+                context,
+                '⌫',
+                onBackspace,
+                semantics: context.tr('Delete', '지우기'),
+              ),
             ],
           ),
           Row(
@@ -129,27 +130,14 @@ class InputPanel extends StatelessWidget {
               digit(5),
               digit(6),
               _key(
+                context,
                 '±',
                 onSign,
                 semantics: context.tr('Plus or minus', '부호 바꾸기'),
               ),
             ],
           ),
-          Row(
-            children: [
-              digit(1),
-              digit(2),
-              digit(3),
-              _key(context.tr('Clear', '비우기'), onClear),
-            ],
-          ),
-          Row(
-            children: [
-              digit(0),
-              _key(context.tr('End round', '라운드 끝'), onEndRound, flex: 2),
-              _key(context.tr('Next', '다음'), onNext, accent: true),
-            ],
-          ),
+          Row(children: [digit(1), digit(2), digit(3), digit(0)]),
         ],
       ),
     );

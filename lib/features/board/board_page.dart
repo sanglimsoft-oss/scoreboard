@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sanglimsoft_design/sanglimsoft_design.dart';
 import 'package:scoreboard_core/scoreboard_core.dart';
 
 import '../../core/tr.dart';
@@ -282,8 +283,21 @@ class _BoardPageState extends ConsumerState<BoardPage> {
       onSign: _sign,
       onBackspace: _backspace,
       onClear: _clear,
-      onNext: _next,
-      onEndRound: game.openRound == null ? null : _endRound,
+    );
+    final nextLabel = context.tr('Next', '다음');
+    final dock = ActionDock(
+      action: ActionDot(
+        icon: Icons.arrow_forward,
+        tooltip: nextLabel,
+        onPressed: _next,
+      ),
+      title: nextLabel,
+      caption: target == null ? rule : '${context.tr('Target', '목표')} $target',
+      onTap: _next,
+      trailing: TextButton(
+        onPressed: game.openRound == null ? null : _endRound,
+        child: Text(context.tr('End round', '라운드 끝')),
+      ),
     );
 
     return Scaffold(
@@ -356,6 +370,7 @@ class _BoardPageState extends ConsumerState<BoardPage> {
         ],
       ),
       body: SafeArea(
+        bottom: false,
         child: LayoutBuilder(
           builder: (context, constraints) {
             if (constraints.maxWidth > constraints.maxHeight) {
@@ -364,7 +379,9 @@ class _BoardPageState extends ConsumerState<BoardPage> {
                   Expanded(child: table),
                   SizedBox(
                     width: 300,
-                    child: SingleChildScrollView(child: panel),
+                    child: SingleChildScrollView(
+                      child: Column(children: [panel, dock]),
+                    ),
                   ),
                 ],
               );
@@ -379,6 +396,7 @@ class _BoardPageState extends ConsumerState<BoardPage> {
                   ),
                   child: SingleChildScrollView(child: panel),
                 ),
+                dock,
               ],
             );
           },

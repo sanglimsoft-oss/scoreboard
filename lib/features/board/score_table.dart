@@ -235,8 +235,8 @@ class _ScoreTableState extends State<ScoreTable> {
                                     flex: 3,
                                     child: _fit(
                                       '${ranks[player.id]!.total}',
-                                      theme.textTheme.titleMedium?.copyWith(
-                                        fontWeight: FontWeight.w700,
+                                      theme.textTheme.titleLarge?.copyWith(
+                                        fontWeight: FontWeight.w300,
                                       ),
                                     ),
                                   ),
@@ -258,7 +258,7 @@ class _ScoreTableState extends State<ScoreTable> {
                               ),
                               width: _column,
                               height: footerHeight,
-                              color: colors.surfaceContainerHighest,
+                              color: colors.surfaceContainer,
                               border: Border(top: line),
                             ),
                         ],
@@ -296,13 +296,14 @@ class _ScoreTableState extends State<ScoreTable> {
         key: Key('cell-$round-${player.id}'),
         onTap: plays ? () => widget.onSelect(round, player.id) : null,
         child: _cell(
-          _fit(plays ? '${score ?? ''}' : '·'),
+          _fit(
+            plays ? '${score ?? ''}' : '·',
+            selected ? TextStyle(color: colors.onPrimary) : null,
+          ),
           width: _column,
           height: _rowHeight,
-          color: selected ? colors.primaryContainer : null,
-          border: selected
-              ? Border.all(color: colors.primary, width: 2)
-              : Border(bottom: line),
+          color: selected ? colors.primary : null,
+          border: Border(bottom: line),
         ),
       ),
     );

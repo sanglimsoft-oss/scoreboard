@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:sanglimsoft_design/sanglimsoft_design.dart';
 import 'package:scoreboard_core/scoreboard_core.dart';
 
 import '../../core/tr.dart';
@@ -106,12 +107,7 @@ class _DicePageState extends State<DicePage> {
               ),
               if (roll != null) ...[
                 const SizedBox(height: 8),
-                Text(
-                  '${roll.total}',
-                  key: const Key('diceTotal'),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.displayMedium,
-                ),
+                HeroNumber('${roll.total}', key: const Key('diceTotal')),
                 Text(roll.values.join(' · '), textAlign: TextAlign.center),
               ],
               const Divider(height: 32),
