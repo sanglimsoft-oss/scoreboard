@@ -10,6 +10,7 @@ import '../board/board_page.dart';
 import '../dice/dice_page.dart';
 import '../result/result_page.dart';
 import '../settings/settings_page.dart';
+import '../stats/stats_page.dart';
 import '../setup/setup_page.dart';
 
 class HomePage extends ConsumerWidget {
@@ -44,6 +45,11 @@ class HomePage extends ConsumerWidget {
                       ],
               ),
             ),
+          ),
+          IconButton(
+            tooltip: context.tr('Player stats', '전적'),
+            icon: const Icon(Icons.leaderboard_outlined),
+            onPressed: () => push(const StatsPage()),
           ),
           IconButton(
             tooltip: context.tr('Settings', '설정'),

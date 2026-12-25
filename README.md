@@ -17,6 +17,7 @@ Keep score for board games, card games and dice games. No ads, no account, no ne
 - Add, rename or remove players during a game; undo; delete a round
 - Game history, continue later, new game with the same players
 - Share the result as an image or text
+- Player stats over ended games: games, wins, win rate and average
 - Dice roller, first-player draw and random teams
 - Keeps the screen on while scoring (can be turned off)
 - English and Korean, light and dark
