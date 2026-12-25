@@ -20,7 +20,8 @@ void main() {
           endedAt: DateTime(2026),
           game: Game.withPlayers(['Ann', 'Bo'])
               .addPoints('p1', 10)
-              .addPoints('p2', 4),
+              .addPoints('p2', 4)
+              .finishRound(),
         ),
       ],
     );
