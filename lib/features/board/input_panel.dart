@@ -30,12 +30,15 @@ class InputPanel extends StatelessWidget {
     String label,
     VoidCallback onPressed, {
     bool quick = false,
+    IconData? icon,
     String? semantics,
   }) {
     final theme = Theme.of(context);
     final child = FittedBox(
       fit: BoxFit.scaleDown,
-      child: Text(label, maxLines: 1, semanticsLabel: semantics),
+      child: icon == null
+          ? Text(label, maxLines: 1, semanticsLabel: semantics)
+          : Icon(icon, semanticLabel: label),
     );
     final style = ButtonStyle(
       padding: const WidgetStatePropertyAll(
@@ -118,9 +121,9 @@ class InputPanel extends StatelessWidget {
               digit(9),
               _key(
                 context,
-                '⌫',
+                context.tr('Delete', '지우기'),
                 onBackspace,
-                semantics: context.tr('Delete', '지우기'),
+                icon: Icons.backspace_outlined,
               ),
             ],
           ),

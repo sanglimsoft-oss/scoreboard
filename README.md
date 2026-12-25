@@ -4,6 +4,10 @@ Open-source app by SanglimSoft for iOS and Android. 한국어 이름: 게임 점
 
 Keep score for board games, card games and dice games. No ads, no account, no network: everything stays on your device.
 
+| Games | Scoring | Result |
+|---|---|---|
+| <img src="docs/home.png" width="240" alt="List of games in progress"> | <img src="docs/board.png" width="240" alt="Score table with the number pad"> | <img src="docs/result.png" width="240" alt="Final ranking"> |
+
 ## Features
 
 - Any number of players, round by round, negative scores included
