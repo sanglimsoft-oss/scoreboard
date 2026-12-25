@@ -180,14 +180,23 @@ class _ResultPageState extends ConsumerState<ResultPage> {
         color: first ? theme.colorScheme.primaryContainer : null,
         border: Border(left: BorderSide(color: seatColor(seat), width: 4)),
       ),
-      child: Row(
-        children: [
-          Text(context.tr('#${s.rank}', '${s.rank}위'), style: style),
-          const SizedBox(width: 12),
-          Expanded(child: Text('${s.player.name}$left', style: style)),
-          const SizedBox(width: 8),
-          Text('${s.total}', style: style),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) => Row(
+          children: [
+            Text(context.tr('#${s.rank}', '${s.rank}위'), style: style),
+            const SizedBox(width: 12),
+            Expanded(child: Text('${s.player.name}$left', style: style)),
+            const SizedBox(width: 8),
+            // A long total shrinks instead of pushing past the card.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: constraints.maxWidth * 0.4),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text('${s.total}', style: style),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

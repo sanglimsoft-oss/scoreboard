@@ -198,8 +198,9 @@ void main() {
           find.byKey(const Key('tableColumns')),
           const Offset(-600, 0),
         );
+        // The rows are wider than the screen, so drag within the visible part.
         await tester.drag(
-          find.byKey(const Key('tableRows')),
+          find.byKey(const Key('tableColumns')),
           const Offset(0, 600),
         );
         await tester.pumpAndSettle();
@@ -218,14 +219,16 @@ void main() {
       await start(tester, language: language, textScale: 1.6);
       await tapKey(tester, language == 'ko' ? '새 게임' : 'New game');
       expect(tester.takeException(), isNull);
-      await tester.pageBack();
+      // pageBack() looks for the English tooltip, which ko does not have.
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.casino_outlined));
       await tester.pumpAndSettle();
       await tapKey(tester, language == 'ko' ? '굴리기' : 'Roll');
       expect(find.byKey(const Key('diceTotal')), findsOneWidget);
       expect(tester.takeException(), isNull);
-      await tester.pageBack();
+      // pageBack() looks for the English tooltip, which ko does not have.
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.settings_outlined));
       await tester.pumpAndSettle();
