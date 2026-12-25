@@ -120,6 +120,8 @@ class _ScoreTableState extends State<ScoreTable> {
     final ranks = {
       for (final s in game.standings(includeLeft: true)) s.player.id: s,
     };
+    // Ranks among the players still in the game, computed once per build.
+    final places = {for (final s in game.standings()) s.player.id: s.rank};
     final started = game.rounds.isNotEmpty;
     final line = BorderSide(color: colors.outlineVariant);
 
@@ -244,7 +246,10 @@ class _ScoreTableState extends State<ScoreTable> {
                                       !player.isActive
                                           ? context.tr('left', '나감')
                                           : started
-                                          ? _rankLabel(context, player)
+                                          ? _rankLabel(
+                                              context,
+                                              places[player.id]!,
+                                            )
                                           : '–',
                                       theme.textTheme.labelSmall,
                                     ),
@@ -269,14 +274,8 @@ class _ScoreTableState extends State<ScoreTable> {
     );
   }
 
-  /// Rank among the players still in the game.
-  String _rankLabel(BuildContext context, Player player) {
-    final rank = widget.game
-        .standings()
-        .firstWhere((s) => s.player.id == player.id)
-        .rank;
-    return context.tr('#$rank', '$rank위');
-  }
+  String _rankLabel(BuildContext context, int rank) =>
+      context.tr('#$rank', '$rank위');
 
   Widget _scoreCell(
     BuildContext context,
