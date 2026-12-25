@@ -18,12 +18,17 @@ class GameRecord {
       'game': final Object game,
     }) {
       final ended = json['endedAt'];
+      final parsed = Game.fromJson(game);
+      // The score table needs a player to select.
+      if (!parsed.players.any((p) => p.isActive)) {
+        throw const FormatException('game without players');
+      }
       return GameRecord(
         id: id,
         name: name,
         createdAt: DateTime.parse(created),
         endedAt: ended is String ? DateTime.parse(ended) : null,
-        game: Game.fromJson(game),
+        game: parsed,
       );
     }
     throw const FormatException('invalid record');

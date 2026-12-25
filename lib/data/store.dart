@@ -44,8 +44,17 @@ class FileStore implements GameStore {
       );
     } on FormatException {
       broken = true;
+    } on FileSystemException {
+      // Also thrown for bytes that are not UTF-8.
+      broken = true;
     }
-    if (broken) await file.copy('${file.path}.broken');
+    if (broken) {
+      try {
+        await file.copy('${file.path}.broken');
+      } on FileSystemException {
+        // The app must still start when the copy cannot be made.
+      }
+    }
     return data;
   }
 

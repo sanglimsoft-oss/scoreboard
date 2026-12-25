@@ -81,7 +81,10 @@ class _BoardPageState extends ConsumerState<BoardPage> {
       if (score == null) return;
       game = game.startRound();
     }
-    _apply(game.setScore(round, player, score));
+    // An unchanged cell must not become an undo step.
+    if (game.rounds[round].scores[player] != score) {
+      _apply(game.setScore(round, player, score));
+    }
     // Stay on this cell even once it is no longer the next row.
     _round = round == _current(_game) ? null : round;
     _player = player;
@@ -217,6 +220,8 @@ class _BoardPageState extends ConsumerState<BoardPage> {
           useSafeArea: true,
           builder: (_) => PlayersSheet(id: widget.id),
         );
+        // The selected player may have changed, so typing starts over.
+        if (mounted) setState(() => _pad = const ScorePad());
       case 'rule':
         _apply(
           game.copyWith(

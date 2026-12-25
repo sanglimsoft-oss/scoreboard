@@ -92,13 +92,14 @@ class _ResultPageState extends ConsumerState<ResultPage> {
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Result', '결과'))),
       body: SafeArea(
-        child: ListView(
+        // Not a lazy list: the card must stay painted for the picture even
+        // when it is scrolled out of view.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          children: [
-            // A single child, so the whole card is laid out for the picture.
-            SingleChildScrollView(
-              physics: const NeverScrollableScrollPhysics(),
-              child: RepaintBoundary(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              RepaintBoundary(
                 key: _card,
                 child: Container(
                   color: theme.colorScheme.surface,
@@ -123,40 +124,42 @@ class _ResultPageState extends ConsumerState<ResultPage> {
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: () => _share(image: record),
-              icon: const Icon(Icons.image_outlined),
-              label: Text(context.tr('Share image', '이미지 공유')),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              onPressed: () => _share(text: resultText(context, record)),
-              icon: const Icon(Icons.notes),
-              label: Text(context.tr('Share text', '텍스트 공유')),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              onPressed: () =>
-                  _open(ref.read(gamesProvider.notifier).rematch(record.id)),
-              icon: const Icon(Icons.replay),
-              label: Text(context.tr('New game, same players', '같은 인원으로 새 게임')),
-            ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: () {
-                ref.read(gamesProvider.notifier).resume(record.id);
-                _open(record.id);
-              },
-              child: Text(context.tr('Edit or continue', '고치거나 이어 하기')),
-            ),
-            TextButton(
-              onPressed: () =>
-                  Navigator.of(context).popUntil((route) => route.isFirst),
-              child: Text(context.tr('Done', '완료')),
-            ),
-          ],
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: () => _share(image: record),
+                icon: const Icon(Icons.image_outlined),
+                label: Text(context.tr('Share image', '이미지 공유')),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => _share(text: resultText(context, record)),
+                icon: const Icon(Icons.notes),
+                label: Text(context.tr('Share text', '텍스트 공유')),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () =>
+                    _open(ref.read(gamesProvider.notifier).rematch(record.id)),
+                icon: const Icon(Icons.replay),
+                label: Text(
+                  context.tr('New game, same players', '같은 인원으로 새 게임'),
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () {
+                  ref.read(gamesProvider.notifier).resume(record.id);
+                  _open(record.id);
+                },
+                child: Text(context.tr('Edit or continue', '고치거나 이어 하기')),
+              ),
+              TextButton(
+                onPressed: () =>
+                    Navigator.of(context).popUntil((route) => route.isFirst),
+                child: Text(context.tr('Done', '완료')),
+              ),
+            ],
+          ),
         ),
       ),
     );

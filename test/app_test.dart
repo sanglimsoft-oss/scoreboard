@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -12,6 +13,47 @@ import 'package:scoreboard/data/store.dart';
 import 'package:scoreboard_core/scoreboard_core.dart';
 
 void main() {
+  test('unreadable saved data is set aside and the app still loads', () async {
+    final dir = await Directory.systemTemp.createTemp('scores');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/games.json');
+    for (final bytes in [
+      [0xff, 0xfe, 0x7b],
+      utf8.encode('{"records": ['),
+      utf8.encode(
+        '{"records": [{"id": "g1", "name": "", '
+        '"createdAt": "2026-01-01T00:00:00", "game": '
+        '{"version": 1, "rule": "highWins", "players": [], "rounds": []}}]}',
+      ),
+    ]) {
+      await file.writeAsBytes(bytes);
+      final data = await FileStore(file).load();
+      expect(data.records, isEmpty);
+      expect(await File('${file.path}.broken').readAsBytes(), bytes);
+    }
+  });
+
+  test('saved games come back after a restart', () async {
+    final dir = await Directory.systemTemp.createTemp('scores');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/games.json');
+    final game = Game.withPlayers(['Ann', '보라']).addPoints('p2', -3);
+    final data = AppData(
+      keepAwake: false,
+      records: [
+        GameRecord(
+          id: 'g1',
+          name: 'Friday',
+          createdAt: DateTime(2026),
+          game: game,
+        ),
+      ],
+    );
+    await FileStore(file).write(jsonEncode(data.toJson()));
+    final loaded = await FileStore(file).load();
+    expect(loaded.toJson(), data.toJson());
+  });
+
   late MemoryStore store;
   late List<String?> shared;
 
